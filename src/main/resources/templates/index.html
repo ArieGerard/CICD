@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Comments Pipeline Demo</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<main class="container">
+    <header class="hero">
+        <h1>Comments Pipeline Demo</h1>
+        <p class="subtitle">CST-323 Activity 9 — CI/CD with GitHub Actions + GHCR + Render</p>
+    </header>
+
+    <section class="card">
+        <h2>Add a comment</h2>
+        <form method="post" action="/comments" class="comment-form">
+            <label>
+                <span>Author</span>
+                <input type="text" name="author" placeholder="Your name" required>
+            </label>
+            <label class="grow">
+                <span>Comment</span>
+                <input type="text" name="text" placeholder="Say something..." required>
+            </label>
+            <button type="submit">Post</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <div class="table-header">
+            <h2>Comments</h2>
+            <form method="get" action="/" class="search-form">
+                <input type="text" name="q" th:value="${q}" placeholder="Search by author or text">
+                <button type="submit">Search</button>
+                <a class="clear" th:if="${q != null and !q.isEmpty()}" th:href="@{/}">Clear</a>
+            </form>
+        </div>
+
+        <table class="comments-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Author</th>
+                <th>Comment</th>
+                <th>Submitted At</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="c : ${comments}">
+                <td th:text="${c.id}"></td>
+                <td th:text="${c.author}"></td>
+                <td th:text="${c.text}"></td>
+                <td th:text="${#temporals.format(c.submittedAt, 'yyyy-MM-dd HH:mm')}"></td>
+            </tr>
+            <tr th:if="${comments.isEmpty()}">
+                <td colspan="4" class="empty">No comments match your search.</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer class="footer">
+        <p>Built by Arie Gerard · Deployed via GitHub Actions → GHCR → Render</p>
+    </footer>
+</main>
+</body>
+</html>
